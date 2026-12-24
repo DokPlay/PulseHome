@@ -58,7 +58,7 @@
       - Security Controls: ✅ Preserved
   - **Verification**:
     - Command: `java -version` (JDK 25 binary)
-    - JDK: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - JDK: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
     - Build tool: `C:\tools\apache-maven-3.9.11\bin\mvn`
     - Result: ✅ OpenJDK 25.0.2 Temurin LTS confirmed
     - Notes: None
@@ -96,7 +96,7 @@
       - Security Controls: ✅ Preserved — no auth/authz/security configs affected
   - **Verification**:
     - Command: `mvn clean test-compile --log-file %TEMP%\pulsehome_step3_retry.log` (JDK 25 JAVA_HOME)
-    - JDK: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - JDK: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
     - Build tool: `C:\tools\apache-maven-3.9.11\bin\mvn`
     - Result: ✅ BUILD SUCCESS | All modules compiled with `javac [debug release 25]`
     - Notes: First attempt had an intermittent `protobuf-maven-plugin:0.6.1:compile-custom` failure (protoc-dependencies directory not populated in time on Windows fresh clean); retry succeeded deterministically — this is a pre-existing Windows race condition in the old plugin, not related to Java 25
@@ -119,7 +119,7 @@
       - Security Controls: ✅ Preserved — auth/authz configs unchanged, no security-sensitive modifications
   - **Verification**:
     - Command: `mvn clean test --log-file %TEMP%\pulsehome_final2.log` (JDK 25 JAVA_HOME)
-    - JDK: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - JDK: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
     - Build tool: `C:\tools\apache-maven-3.9.11\bin\mvn`
     - Result: ✅ BUILD SUCCESS | Tests: 63/63 passed (0 failures, 0 errors) — matches baseline 100%
     - Notes: First attempt failed (SB 3.3.5 ASM 9.6 + Byte Buddy 1.14.x incompatible with Java 25); fixed by upgrading SB to 3.5.5
@@ -169,7 +169,7 @@
         - Security Controls: ✅ Preserved - all authentication, authorization, password handling unchanged
     - **Verification**:
       - Command: `mvn clean test -q` // run full test suite, this will also compile
-      - JDK: /home/user/.jdk/jdk-21.0.3
+      - JDK: $HOME/.jdk/jdk-21.0.3
       - Result: ✅ Compilation SUCCESS | ✅ Tests: 150/150 passed (100% pass rate achieved)
     - **Deferred Work**: None - all TODOs resolved
     - **Commit**: xyz3456 - Step X: Final Validation - Compile: SUCCESS | Tests: 150/150 passed

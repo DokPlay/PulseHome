@@ -8,7 +8,7 @@
 
 **JDKs**
 - JDK 21.0.9: `C:\Program Files\Eclipse Adoptium\jdk-21.0.9.10-hotspot\bin` (current JAVA_HOME, used in Step 2 baseline)
-- JDK 25.0.2: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin` (target JDK, used from Step 3 onwards)
+- JDK 25.0.2: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin` (target JDK, used from Step 3 onwards)
 
 **Build Tools**
 - Maven 3.9.11: `C:\tools\apache-maven-3.9.11\bin` (no wrapper present; recommended guideline is Maven 4.0+ for Java 25, but Maven 3.9.11 is latest available and maven-compiler-plugin 3.13.0 handles `--release 25` correctly)
@@ -51,9 +51,9 @@
 - **Step 1: Setup Environment**
   - **Rationale**: Confirm JDK 25.0.2 is available on this machine. No installations required since JDK 25 is already present.
   - **Changes to Make**:
-    - [ ] Verify JDK 25.0.2 at `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - [ ] Verify JDK 25.0.2 at `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
   - **Verification**:
-    - Command: `"C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java" -version`
+    - Command: `"%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin\java" -version`
     - Expected: Java 25-class version output
 
 ---
@@ -77,7 +77,7 @@
     - [ ] Fix any compilation errors that arise from stricter Java 25 checks or removed APIs
   - **Verification**:
     - Command: `mvn clean test-compile -q`
-    - JDK: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - JDK: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
     - Expected: Compilation SUCCESS for all modules (tests may fail — fixed in Step 4)
 
 ---
@@ -90,7 +90,7 @@
     - [ ] Run full test suite; fix ALL failures iteratively
   - **Verification**:
     - Command: `mvn clean test`
-    - JDK: `C:\Users\serrg\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
+    - JDK: `%USERPROFILE%\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\java\latest\bin`
     - Expected: Compilation SUCCESS + 100% tests pass
 
 ## Key Challenges
